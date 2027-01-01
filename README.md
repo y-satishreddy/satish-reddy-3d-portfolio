@@ -1,6 +1,9 @@
-# Satish Reddy — Interactive 3D Developer Portfolio
+﻿# Satish Reddy â€” Interactive 3D Developer Portfolio
 
 Personal **3D developer portfolio** for **Satish Reddy Yettapu**, featuring an interactive Three.js cube grid hero, smooth Lenis scrolling, GSAP scroll choreography, tilt-effect project cards, and categorized showcases built with **React 19**, **Vite 6**, **Three.js**, and **Tailwind CSS**.
+
+
+**Live Demo:** https://y-satishreddy.github.io/satish-reddy-3d-portfolio/
 
 ## Screenshots
 
@@ -10,13 +13,13 @@ Personal **3D developer portfolio** for **Satish Reddy Yettapu**, featuring an i
 
 ## Key Sections & Components
 
-- `Preloader.jsx` & `Navbar.jsx` — Animated intro & navigation
-- `HeroSection.jsx` & `InteractiveCubeGrid.jsx` — Interactive Three.js 3D hero scene
-- `AboutSection.jsx` — Narrative bio & education chapters
-- `ExperienceSection.jsx` — Full-stack engineering experience timeline
-- `ProjectsSection.jsx` & `TiltCard.jsx` — Tabbed showcase (Landing Pages, Websites, Web Apps, Backend, AI)
-- `SkillsSection.jsx` — Backend, Frontend, and Cloud/Tooling stack groups
-- `ContactSection.jsx` — Contact links & downloadable CV
+- `Preloader.jsx` & `Navbar.jsx` â€” Animated intro & navigation
+- `HeroSection.jsx` & `InteractiveCubeGrid.jsx` â€” Interactive Three.js 3D hero scene
+- `AboutSection.jsx` â€” Narrative bio & education chapters
+- `ExperienceSection.jsx` â€” Full-stack engineering experience timeline
+- `ProjectsSection.jsx` & `TiltCard.jsx` â€” Tabbed showcase (Landing Pages, Websites, Web Apps, Backend, AI)
+- `SkillsSection.jsx` â€” Backend, Frontend, and Cloud/Tooling stack groups
+- `ContactSection.jsx` â€” Contact links & downloadable CV
 
 ## Tech Stack
 
@@ -26,8 +29,8 @@ Personal **3D developer portfolio** for **Satish Reddy Yettapu**, featuring an i
 
 ## Project Structure & Versions
 
-- Root (`main`) — Finalized latest version from `d:\Projects\portfolio` (`2027-01-01`)
-- `versions/Satish-Reddy-3D-Portfolio/` — Archived earlier snapshot (`2026-12-30`)
+- Root (`main`) â€” Finalized latest version from `d:\Projects\portfolio` (`2027-01-01`)
+- `versions/Satish-Reddy-3D-Portfolio/` â€” Archived earlier snapshot (`2026-12-30`)
 
 ## Local Setup
 

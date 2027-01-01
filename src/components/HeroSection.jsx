@@ -188,7 +188,7 @@ export default function HeroSection({ onNavigate, ready }) {
         style={{ transform: 'scale(1.07)' }}
       >
         <img
-          src="/assets/hero-banner.jpg"
+          src={`${import.meta.env.BASE_URL}assets/hero-banner.jpg`}
           alt=""
           className="h-full w-full object-cover object-center"
         />
