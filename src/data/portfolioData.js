@@ -387,7 +387,7 @@ export const PROJECTS = [
   {
     id: 'ananta-realty',
     title: 'Ananta Realty',
-    category: 'web-apps',
+    category: 'websites',
     tag: 'React.js',
     featured: true,
     image: '/assets/projects/ananta-realty.webp',
@@ -399,7 +399,7 @@ export const PROJECTS = [
   {
     id: 'csr-estates',
     title: 'CSR Estates',
-    category: 'web-apps',
+    category: 'websites',
     tag: 'React.js',
     featured: false,
     image: '/assets/projects/csr-estates.webp',
@@ -411,7 +411,7 @@ export const PROJECTS = [
   {
     id: 'bhuvan-infra',
     title: 'Bhuvan Infra',
-    category: 'web-apps',
+    category: 'websites',
     tag: 'React.js',
     featured: false,
     image: '/assets/projects/bhuvan-infra.webp',
@@ -423,7 +423,7 @@ export const PROJECTS = [
   {
     id: 'evenier',
     title: 'Evenier',
-    category: 'web-apps',
+    category: 'websites',
     tag: 'React.js',
     featured: false,
     image: '/assets/projects/evenier.webp',
@@ -435,7 +435,7 @@ export const PROJECTS = [
   {
     id: 'orcasiq',
     title: 'ORCAS IQ',
-    category: 'web-apps',
+    category: 'websites',
     tag: 'React.js · EdTech',
     featured: false,
     image: '/assets/projects/orcasiq.webp',
@@ -447,7 +447,7 @@ export const PROJECTS = [
   {
     id: 'vian-properties',
     title: 'VIAN Properties',
-    category: 'web-apps',
+    category: 'websites',
     tag: 'React.js',
     featured: false,
     image: '/assets/projects/vian-properties.webp',
