@@ -86,7 +86,7 @@ export default function App() {
     if (!target) return;
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: id === 'hero' ? 0 : -16 });
+      lenisRef.current.scrollTo(target, { offset: id === 'hero' ? 0 : -76 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }

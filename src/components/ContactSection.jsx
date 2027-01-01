@@ -88,16 +88,22 @@ export default function ContactSection({ onNavigate }) {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFFDF8] opacity-80" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FFFDF8]" />
                 </span>
-                <span>Open for Websites &amp; Full Stack Roles</span>
+                <span>Open to Java Full Stack Developer &amp; Web Development Opportunities</span>
               </div>
 
               <h2 className="mt-4 font-display text-2xl font-extrabold leading-[1.16] tracking-tight text-[#FFFDF8] sm:text-3xl lg:text-[2.15rem]">
-                Need a website or a Full Stack Developer?
+                Let&apos;s Build Something Together
               </h2>
 
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-cream/95 sm:text-[15px]">
-                I build responsive websites, landing pages, React.js web apps, and Java &amp; Spring
-                Boot backends—available for Full Stack Developer roles and website projects.
+                Looking for a Java Full Stack Developer or need a website for your business? I
+                build backend applications, RESTful APIs, React.js applications, responsive
+                websites, and modern landing pages.
+              </p>
+
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-cream/90 sm:text-[15px]">
+                I&apos;m open to full-time development opportunities, freelance website projects,
+                and collaborations.
               </p>
             </div>
 
@@ -133,19 +139,19 @@ export default function ContactSection({ onNavigate }) {
               className="contact-reveal flex flex-1 flex-col justify-center divide-y divide-sand/80 rounded-frame border border-sand bg-surface px-5 py-2 shadow-[0_10px_28px_rgba(20,17,14,0.04)]"
             >
               {/* Email Row */}
-              <div className="flex items-center justify-between gap-3 py-3.5">
+              <div className="flex flex-col items-start gap-2.5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="group flex min-w-0 flex-1 items-center gap-3"
+                  className="group flex w-full min-w-0 flex-1 items-center gap-3"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-orange/12 text-orange-text transition-colors duration-200 group-hover:bg-orange-hover group-hover:text-[#FFFDF8]">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <span className="block text-[11px] font-semibold uppercase tracking-wider text-orange-text">
                       Email
                     </span>
-                    <span className="block truncate text-sm font-semibold text-ink transition-colors group-hover:text-orange-text">
+                    <span className="block break-all text-[13px] font-semibold text-ink transition-colors group-hover:text-orange-text sm:truncate sm:text-sm">
                       {PROFILE.email}
                     </span>
                   </div>
@@ -155,7 +161,7 @@ export default function ContactSection({ onNavigate }) {
                   type="button"
                   onClick={() => handleCopy('email', PROFILE.email)}
                   aria-label="Copy email address"
-                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-tag border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`ml-12 inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-tag border px-2.5 py-1 text-[11px] font-semibold transition-colors sm:ml-0 ${
                     copiedField === 'email'
                       ? 'border-orange-hover bg-orange-hover text-[#FFFDF8]'
                       : 'border-sand bg-cream/60 text-ink/85 hover:border-orange hover:text-orange-text'
@@ -262,7 +268,7 @@ export default function ContactSection({ onNavigate }) {
             onClick={() => onNavigate('hero')}
             className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sand bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-orange hover:text-orange-text"
           >
-            <span>Back to top</span>
+            <span>Back to Top</span>
             <ArrowUp
               className="h-3.5 w-3.5 text-orange-text transition-transform duration-200 group-hover:-translate-y-0.5"
               aria-hidden="true"

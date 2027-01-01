@@ -91,8 +91,11 @@ export default function ExperienceSection() {
 
   const doesHighlightMatch = (point, tech) => {
     if (!tech) return false;
-    const normalizedTech = tech.toLowerCase().replace('apis', 'api');
-    return point.toLowerCase().includes(normalizedTech);
+    const text = point.toLowerCase();
+    const key = tech.toLowerCase().trim();
+    if (key === 'rest apis') return /\brest(ful)?\s+apis?\b/.test(text);
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b${escaped}\\b`).test(text);
   };
 
   return (
@@ -203,6 +206,15 @@ export default function ExperienceSection() {
                     >
                       {item.role}
                     </p>
+                    {item.current && (
+                      <p
+                        className={`mt-1 text-[11px] font-medium ${
+                          isActive ? 'text-cream/90' : 'text-ink-muted'
+                        }`}
+                      >
+                        {item.period}
+                      </p>
+                    )}
                   </div>
                 </button>
               </TiltCard>
@@ -324,7 +336,7 @@ export default function ExperienceSection() {
           <div className="rounded-frame border border-sand bg-surface p-5 shadow-[0_12px_30px_rgba(20,17,14,0.05)] sm:p-6 lg:col-span-7">
             <div className="exp-stage-anim border-b border-sand/80 pb-3">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
-                Key Responsibilities &amp; Impact
+                Key Responsibilities &amp; Contributions
               </span>
             </div>
 

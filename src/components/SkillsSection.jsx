@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Blocks,
+  Bot,
+  Bug,
+  Database,
+  FlaskConical,
+  Gauge,
+  GitFork,
   IterationCw,
+  Layers,
+  MonitorSmartphone,
   Network,
   PlugZap,
   RotateCcw,
@@ -9,6 +17,8 @@ import {
   ShieldCheck,
   Shuffle,
   Sparkles,
+  Terminal,
+  TestTube2,
   Waves,
   Webhook,
 } from 'lucide-react';
@@ -20,6 +30,8 @@ import {
   SiDocker,
   SiGit,
   SiGithub,
+  SiGithubcopilot,
+  SiGoogle,
   SiGreensock,
   SiHibernate,
   SiHtml5,
@@ -46,42 +58,60 @@ import { STACK_GROUPS } from '../data/portfolioData';
 gsap.registerPlugin(ScrollTrigger);
 
 const SKILL_STYLES = {
+  // Backend Development
   'Java 8': { bg: '#E76F00', text: '#FFFFFF', border: '#B85600' },
   'Spring Boot': { bg: '#6DB33F', text: '#0F2406', border: '#4E8C28' },
-  'Spring Cloud': { bg: '#4E9A2A', text: '#FFFFFF', border: '#3A781D' },
+  'Spring MVC': { bg: '#57A639', text: '#FFFFFF', border: '#3E7A27' },
   'Spring Security': { bg: '#3F8624', text: '#FFFFFF', border: '#2E6619' },
-  'Spring Data JPA': { bg: '#57A639', text: '#FFFFFF', border: '#418129' },
+  'Spring Data JPA': { bg: '#4E9A2A', text: '#FFFFFF', border: '#3A781D' },
   Hibernate: { bg: '#C5B682', text: '#1F1B16', border: '#9C8D58' },
   Microservices: { bg: '#ED7C32', text: '#FFFFFF', border: '#C45614' },
-  'Gateway & Eureka': { bg: '#2D6A4F', text: '#FFFFFF', border: '#1B4332' },
+  'Spring Cloud Gateway': { bg: '#2D6A4F', text: '#FFFFFF', border: '#1B4332' },
+  Eureka: { bg: '#1D4ED8', text: '#FFFFFF', border: '#1E40AF' },
   OpenFeign: { bg: '#2563EB', text: '#FFFFFF', border: '#1D4ED8' },
   Resilience4j: { bg: '#10B981', text: '#042F1E', border: '#059669' },
-  Kafka: { bg: '#3B3537', text: '#FFF1D6', border: '#272324' },
+  'Apache Kafka': { bg: '#3B3537', text: '#FFF1D6', border: '#272324' },
   'REST APIs': { bg: '#F59E0B', text: '#14110E', border: '#D97706' },
+  // Database & Data Management
   MySQL: { bg: '#00758F', text: '#FFFFFF', border: '#005569' },
   SQL: { bg: '#336791', text: '#FFFFFF', border: '#244B6B' },
-  Maven: { bg: '#C71A36', text: '#FFFFFF', border: '#9C1329' },
+  'Database Design': { bg: '#0F766E', text: '#FFFFFF', border: '#115E59' },
+  'Entity Relationships': { bg: '#0369A1', text: '#FFFFFF', border: '#075985' },
+  'Query Optimization': { bg: '#0E7490', text: '#FFFFFF', border: '#155E75' },
+  // Frontend Development
   'React.js': { bg: '#61DAFB', text: '#0B2229', border: '#27B3DC' },
   'JavaScript ES6+': { bg: '#F7DF1E', text: '#14110E', border: '#C9B307' },
-  'Tailwind CSS': { bg: '#06B6D4', text: '#04242B', border: '#0891B2' },
   HTML5: { bg: '#E34F26', text: '#FFFFFF', border: '#B83916' },
   CSS3: { bg: '#1572B6', text: '#FFFFFF', border: '#0F558A' },
+  'Tailwind CSS': { bg: '#06B6D4', text: '#04242B', border: '#0891B2' },
+  Vite: { bg: '#646CFF', text: '#FFFFFF', border: '#464EE0' },
+  // Web Development & Design
+  'Responsive Web Design': { bg: '#EA580C', text: '#FFFFFF', border: '#C2410C' },
+  WordPress: { bg: '#21759B', text: '#FFFFFF', border: '#165370' },
+  PHP: { bg: '#777BB4', text: '#FFFFFF', border: '#565A91' },
   GSAP: { bg: '#88CE02', text: '#122204', border: '#6AA300' },
   'Three.js': { bg: '#475569', text: '#FFFFFF', border: '#334155' },
   Lenis: { bg: '#FF5A5F', text: '#FFFFFF', border: '#D93E43' },
-  WordPress: { bg: '#21759B', text: '#FFFFFF', border: '#165370' },
-  PHP: { bg: '#777BB4', text: '#FFFFFF', border: '#565A91' },
   'On-Page SEO': { bg: '#0D9488', text: '#FFFFFF', border: '#0F766E' },
+  // Cloud & DevOps
   'AWS (EC2, S3, RDS)': { bg: '#FF9900', text: '#14110E', border: '#CC7A00' },
   Docker: { bg: '#2496ED', text: '#FFFFFF', border: '#1273BF' },
+  Maven: { bg: '#C71A36', text: '#FFFFFF', border: '#9C1329' },
   Netlify: { bg: '#00AD9F', text: '#FFFFFF', border: '#00877C' },
-  'JUnit & Mockito': { bg: '#25A162', text: '#FFFFFF', border: '#187D49' },
-  Postman: { bg: '#FF6C37', text: '#FFFFFF', border: '#D44D1C' },
   Git: { bg: '#F05032', text: '#FFFFFF', border: '#C2351B' },
   GitHub: { bg: '#334155', text: '#FFFFFF', border: '#1E293B' },
-  Vite: { bg: '#646CFF', text: '#FFFFFF', border: '#464EE0' },
-  Agile: { bg: '#0284C7', text: '#FFFFFF', border: '#0369A1' },
-  'AI Dev Tools': { bg: '#7C3AED', text: '#FFFFFF', border: '#5B21B6' },
+  // Testing & Development Tools
+  JUnit: { bg: '#25A162', text: '#FFFFFF', border: '#187D49' },
+  Mockito: { bg: '#15803D', text: '#FFFFFF', border: '#166534' },
+  Postman: { bg: '#FF6C37', text: '#FFFFFF', border: '#D44D1C' },
+  'API Testing': { bg: '#D97706', text: '#FFFFFF', border: '#B45309' },
+  Debugging: { bg: '#B91C1C', text: '#FFFFFF', border: '#991B1B' },
+  'Agile Development': { bg: '#0284C7', text: '#FFFFFF', border: '#0369A1' },
+  // AI Development Tools
+  'GitHub Copilot': { bg: '#24292F', text: '#FFF3DC', border: '#14110E' },
+  'OpenAI Codex': { bg: '#6D28D9', text: '#FFFFFF', border: '#5B21B6' },
+  ChatGPT: { bg: '#10A37F', text: '#FFFFFF', border: '#0B7A5E' },
+  'Google Antigravity': { bg: '#2563EB', text: '#FFFFFF', border: '#1D4ED8' },
 };
 
 const DEFAULT_SKILL_STYLE = {
@@ -91,42 +121,60 @@ const DEFAULT_SKILL_STYLE = {
 };
 
 const SKILL_ICONS = {
+  // Backend Development
   'Java 8': FaJava,
   'Spring Boot': SiSpringboot,
-  'Spring Cloud': SiSpring,
+  'Spring MVC': Layers,
   'Spring Security': SiSpringsecurity,
   'Spring Data JPA': SiSpring,
   Hibernate: SiHibernate,
   Microservices: Blocks,
-  'Gateway & Eureka': Network,
+  'Spring Cloud Gateway': Network,
+  Eureka: SiSpring,
   OpenFeign: PlugZap,
   Resilience4j: ShieldCheck,
-  Kafka: SiApachekafka,
+  'Apache Kafka': SiApachekafka,
   'REST APIs': Webhook,
+  // Database & Data Management
   MySQL: SiMysql,
   SQL: FaDatabase,
-  Maven: SiApachemaven,
+  'Database Design': Database,
+  'Entity Relationships': GitFork,
+  'Query Optimization': Gauge,
+  // Frontend Development
   'React.js': SiReact,
   'JavaScript ES6+': SiJavascript,
-  'Tailwind CSS': SiTailwindcss,
   HTML5: SiHtml5,
   CSS3: SiCss,
+  'Tailwind CSS': SiTailwindcss,
+  Vite: SiVite,
+  // Web Development & Design
+  'Responsive Web Design': MonitorSmartphone,
+  WordPress: SiWordpress,
+  PHP: SiPhp,
   GSAP: SiGreensock,
   'Three.js': SiThreedotjs,
   Lenis: Waves,
-  WordPress: SiWordpress,
-  PHP: SiPhp,
   'On-Page SEO': SearchCheck,
+  // Cloud & DevOps
   'AWS (EC2, S3, RDS)': FaAws,
   Docker: SiDocker,
+  Maven: SiApachemaven,
   Netlify: SiNetlify,
-  'JUnit & Mockito': SiJunit5,
-  Postman: SiPostman,
   Git: SiGit,
   GitHub: SiGithub,
-  Vite: SiVite,
-  Agile: IterationCw,
-  'AI Dev Tools': Sparkles,
+  // Testing & Development Tools
+  JUnit: SiJunit5,
+  Mockito: FlaskConical,
+  Postman: SiPostman,
+  'API Testing': TestTube2,
+  Debugging: Bug,
+  'Agile Development': IterationCw,
+  // AI Development Tools
+  'GitHub Copilot': SiGithubcopilot,
+  'OpenAI Codex': Terminal,
+  ChatGPT: Bot,
+  'Google Antigravity': SiGoogle,
 };
 
 const ALL_SKILLS = STACK_GROUPS.flatMap((g) => g.items);
@@ -179,18 +227,18 @@ export default function SkillsSection() {
         y: 16,
         opacity: 0,
         duration: 0.48,
-        stagger: 0.06,
+        stagger: 0.05,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
       }).from(
         '.skill-chip-reveal',
         {
-          y: 14,
-          scale: 0.92,
+          y: 12,
+          scale: 0.94,
           opacity: 0,
-          duration: 0.36,
-          stagger: 0.014,
-          ease: 'back.out(1.4)',
+          duration: 0.34,
+          stagger: 0.01,
+          ease: 'back.out(1.3)',
           clearProps: 'transform,opacity',
         },
         '-=0.25'
@@ -214,7 +262,7 @@ export default function SkillsSection() {
   const getArenaBounds = useCallback(() => {
     const arena = arenaRef.current;
     const hdr = headerRef.current;
-    if (!arena) return { width: 960, height: 460, minY: 120, padX: 24 };
+    if (!arena) return { width: 960, height: 520, minY: 120, padX: 24 };
     const arenaRect = arena.getBoundingClientRect();
     const hdrRect = hdr?.getBoundingClientRect();
     const minY = hdrRect ? Math.max(80, hdrRect.bottom - arenaRect.top + 12) : 110;
@@ -252,7 +300,7 @@ export default function SkillsSection() {
 
       const bounds = getArenaBounds();
       const { padX } = bounds;
-      const floorGap = 8;
+      const floorGap = 16;
       const gravity = zeroGRef.current ? 0 : 1950;
       const bodies = bodiesRef.current;
       const activeDrag = dragRef.current;
@@ -412,7 +460,7 @@ export default function SkillsSection() {
     const onResize = () => {
       const bounds = getArenaBounds();
       const { padX } = bounds;
-      const floorGap = 8;
+      const floorGap = 16;
       bodiesRef.current.forEach((b) => {
         const maxX = Math.max(padX, bounds.width - b.w - padX);
         const maxY = Math.max(bounds.minY, bounds.height - b.h - floorGap);
@@ -432,6 +480,8 @@ export default function SkillsSection() {
     if (!arena) return;
 
     const arenaRect = arena.getBoundingClientRect();
+    const hdrRect = headerRef.current?.getBoundingClientRect();
+    const headerHeight = hdrRect ? hdrRect.bottom - arenaRect.top : 120;
     const initialBodies = [];
 
     STACK_GROUPS.forEach((group) => {
@@ -456,7 +506,7 @@ export default function SkillsSection() {
       });
     });
 
-    const targetHeight = arenaRect.height;
+    const targetHeight = Math.max(arenaRect.height, headerHeight + 360);
     restoringRef.current = false;
     bodiesRef.current = initialBodies;
     setSandboxHeight(targetHeight);
@@ -516,7 +566,7 @@ export default function SkillsSection() {
 
     const { padX } = bounds;
     const maxX = Math.max(padX, bounds.width - body.w - padX);
-    const maxY = Math.max(bounds.minY, bounds.height - body.h - 8);
+    const maxY = Math.max(bounds.minY, bounds.height - body.h - 16);
 
     body.x = Math.min(maxX, Math.max(padX, pointerX - drag.offsetX));
     body.y = Math.min(maxY, Math.max(bounds.minY, pointerY - drag.offsetY));
@@ -595,10 +645,10 @@ export default function SkillsSection() {
           y: body.homeY,
           rotation: 0,
           scale: 1,
-          duration: 0.58,
+          duration: 0.56,
           ease: 'power3.inOut',
         },
-        idx * 0.01
+        idx * 0.008
       );
     });
   };
@@ -625,67 +675,67 @@ export default function SkillsSection() {
         className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8"
       >
         <div data-exclude-pixels="true" className={collapsed ? 'h-full' : undefined}>
-          {/* Top Small Text ("Skills") + Heading + Paragraph + Playground Controls */}
+          {/* Header + Playground Controls */}
           <div
             ref={headerRef}
             className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
           >
-          <div className="max-w-2xl">
-            <div className="skills-reveal flex items-center gap-3">
-              <span aria-hidden="true" className="h-[2px] w-10 bg-orange" />
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-orange-text">
-                Skills
-              </span>
+            <div className="max-w-2xl">
+              <div className="skills-reveal flex items-center gap-3">
+                <span aria-hidden="true" className="h-[2px] w-10 bg-orange" />
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-orange-text">
+                  Skills
+                </span>
+              </div>
+              <h2 className="skills-reveal mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Tools &amp; <span className="text-orange-hover">Technologies</span>
+              </h2>
+              <p className="skills-reveal mt-2.5 text-sm leading-relaxed text-[#14110E]/85 sm:text-base">
+                Full-stack technologies, microservices architectures, frontend motion tools, and
+                cloud workflows I use to build and ship scalable production applications. Click any
+                skill to drop them.
+              </p>
             </div>
-            <h2 className="skills-reveal mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-              Tools &amp; <span className="text-orange-hover">Technologies</span>
-            </h2>
-            <p className="skills-reveal mt-2.5 text-sm leading-relaxed text-[#14110E]/85 sm:text-base">
-              Full-stack technologies, microservices architectures, frontend motion tools, and cloud
-              workflows I use to build and ship scalable production applications. Click any skill to
-              drop them.
-            </p>
+
+            {collapsed && (
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onClick={handleToss}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-btn border border-sand bg-surface px-3 py-1.5 text-[11px] font-semibold text-ink shadow-sm transition-colors duration-200 hover:border-orange hover:text-orange-text sm:px-3.5 sm:py-2 sm:text-xs"
+                >
+                  <Shuffle className="h-3.5 w-3.5 text-orange-text" aria-hidden="true" />
+                  <span>Toss</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setZeroG((prev) => !prev)}
+                  aria-pressed={zeroG}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-btn border px-3 py-1.5 text-[11px] font-semibold shadow-sm transition-colors duration-200 sm:px-3.5 sm:py-2 sm:text-xs ${
+                    zeroG
+                      ? 'border-orange-hover bg-orange-hover text-[#FFFDF8]'
+                      : 'border-sand bg-surface text-ink hover:border-orange hover:text-orange-text'
+                  }`}
+                >
+                  <Sparkles
+                    className={`h-3.5 w-3.5 ${zeroG ? 'text-[#FFFDF8]' : 'text-orange-text'}`}
+                    aria-hidden="true"
+                  />
+                  <span>{zeroG ? 'Gravity On' : 'Zero-G'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleRestore}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-btn bg-orange-hover px-3 py-1.5 text-[11px] font-semibold text-[#FFFDF8] shadow-sm transition-colors duration-200 hover:bg-orange-text sm:px-3.5 sm:py-2 sm:text-xs"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Restore</span>
+                </button>
+              </div>
+            )}
           </div>
-
-          {collapsed && (
-            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-              <button
-                type="button"
-                onClick={handleToss}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-btn border border-sand bg-surface px-3 py-1.5 text-[11px] font-semibold text-ink shadow-sm transition-colors duration-200 hover:border-orange hover:text-orange-text sm:px-3.5 sm:py-2 sm:text-xs"
-              >
-                <Shuffle className="h-3.5 w-3.5 text-orange-text" aria-hidden="true" />
-                <span>Toss</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setZeroG((prev) => !prev)}
-                aria-pressed={zeroG}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-btn border px-3 py-1.5 text-[11px] font-semibold shadow-sm transition-colors duration-200 sm:px-3.5 sm:py-2 sm:text-xs ${
-                  zeroG
-                    ? 'border-orange-hover bg-orange-hover text-[#FFFDF8]'
-                    : 'border-sand bg-surface text-ink hover:border-orange hover:text-orange-text'
-                }`}
-              >
-                <Sparkles
-                  className={`h-3.5 w-3.5 ${zeroG ? 'text-[#FFFDF8]' : 'text-orange-text'}`}
-                  aria-hidden="true"
-                />
-                <span>{zeroG ? 'Gravity On' : 'Zero-G'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleRestore}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-btn bg-orange-hover px-3 py-1.5 text-[11px] font-semibold text-[#FFFDF8] shadow-sm transition-colors duration-200 hover:bg-orange-text sm:px-3.5 sm:py-2 sm:text-xs"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Restore</span>
-              </button>
-            </div>
-          )}
-        </div>
 
           {/* Clean Colored Skill Cloud (No Headings, No Lines, No Card Boxes) */}
           {!collapsed && (
