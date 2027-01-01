@@ -1,4 +1,4 @@
-﻿export const PROFILE = {
+export const PROFILE = {
   name: 'Satish Reddy Yettapu',
   shortName: 'Satish Reddy',
   role: 'Full Stack Developer',
@@ -9,8 +9,8 @@
   heroSubtitle:
     'Full Stack Developer with 3+ years of experience building web applications and delivering 30+ live websites.',
   aboutSummary:
-    'I work across the full stackâ€”designing clean MySQL schemas and Spring Boot microservices, then pairing them with responsive React.js and WordPress frontends.',
-  education: 'B.Tech in Computer Science Â· SVEC (7.86 CGPA) Â· Certified by ExcelR & IBM',
+    'I work across the full stack—designing clean MySQL schemas and Spring Boot microservices, then pairing them with responsive React.js and WordPress frontends.',
+  education: 'B.Tech in Computer Science · SVEC (7.86 CGPA) · Certified by ExcelR & IBM',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ysatishreddy' },
     { label: 'GitHub', href: 'https://github.com/y-satishreddy' },
@@ -52,7 +52,7 @@ export const PROJECTS = [
     id: 'skylimit-ecommerce',
     title: 'Skylimit E-commerce',
     category: 'backend',
-    tag: 'Backend Â· Microservices',
+    tag: 'Backend · Microservices',
     featured: true,
     stack: ['Java', 'Spring Boot', 'Kafka', 'Gateway & Eureka', 'MySQL'],
     summary:
@@ -62,7 +62,7 @@ export const PROJECTS = [
     id: 'hr-management-system',
     title: 'HR Management System',
     category: 'backend',
-    tag: 'Backend Â· Tech Mahindra',
+    tag: 'Backend · Tech Mahindra',
     featured: false,
     stack: ['Java', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'REST APIs'],
     summary:
@@ -72,7 +72,7 @@ export const PROJECTS = [
     id: 'student-placement-system',
     title: 'Student Placement Management System',
     category: 'backend',
-    tag: 'Backend Â· ExcelR',
+    tag: 'Backend · ExcelR',
     featured: false,
     stack: ['Java', 'Spring Boot', 'JPA & Hibernate', 'MySQL', 'REST APIs'],
     summary:
@@ -300,7 +300,7 @@ export const EXPERIENCE = [
     index: '01',
     company: 'White Thoughts & Branding',
     role: 'Full Stack Developer',
-    period: 'June 2025 â€“ Present',
+    period: 'June 2025 – Present',
     location: 'Hyderabad, India',
     current: true,
     project: '',
@@ -320,7 +320,7 @@ export const EXPERIENCE = [
     index: '02',
     company: 'Tech Mahindra',
     role: 'Associate Software Engineer',
-    period: 'October 2024 â€“ March 2025',
+    period: 'October 2024 – March 2025',
     location: 'India',
     current: false,
     project: 'HR Management System',
@@ -337,7 +337,7 @@ export const EXPERIENCE = [
     index: '03',
     company: 'ExcelR',
     role: 'Junior Full Stack Developer',
-    period: 'July 2023 â€“ June 2024',
+    period: 'July 2023 – June 2024',
     location: 'Hyderabad, India',
     current: false,
     project: 'Student Placement Management System',
