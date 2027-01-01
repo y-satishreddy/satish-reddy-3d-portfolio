@@ -207,7 +207,7 @@ export default function ProjectsSection() {
                   <img
                     src={imgSrc}
                     alt={`${project.title} preview`}
-                    loading={activeTab === PROJECT_TABS[0].id ? 'eager' : 'lazy'}
+                    loading="eager"
                     decoding="async"
                     className="project-card-img h-full w-full object-cover object-top will-change-transform transition-transform duration-300 ease-out group-hover:scale-105"
                   />
