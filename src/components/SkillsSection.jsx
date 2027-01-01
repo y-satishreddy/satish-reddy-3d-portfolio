@@ -1,9 +1,43 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Blocks,
+  IterationCw,
+  Network,
+  PlugZap,
   RotateCcw,
+  SearchCheck,
+  ShieldCheck,
   Shuffle,
   Sparkles,
+  Waves,
+  Webhook,
 } from 'lucide-react';
+import { FaAws, FaDatabase, FaJava } from 'react-icons/fa6';
+import {
+  SiApachekafka,
+  SiApachemaven,
+  SiCss,
+  SiDocker,
+  SiGit,
+  SiGithub,
+  SiGreensock,
+  SiHibernate,
+  SiHtml5,
+  SiJavascript,
+  SiJunit5,
+  SiMysql,
+  SiNetlify,
+  SiPhp,
+  SiPostman,
+  SiReact,
+  SiSpring,
+  SiSpringboot,
+  SiSpringsecurity,
+  SiTailwindcss,
+  SiThreedotjs,
+  SiVite,
+  SiWordpress,
+} from 'react-icons/si';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import InteractiveCubeGrid from './InteractiveCubeGrid';
@@ -54,6 +88,45 @@ const DEFAULT_SKILL_STYLE = {
   bg: '#ED7C32',
   text: '#FFFFFF',
   border: '#C85614',
+};
+
+const SKILL_ICONS = {
+  'Java 8': FaJava,
+  'Spring Boot': SiSpringboot,
+  'Spring Cloud': SiSpring,
+  'Spring Security': SiSpringsecurity,
+  'Spring Data JPA': SiSpring,
+  Hibernate: SiHibernate,
+  Microservices: Blocks,
+  'Gateway & Eureka': Network,
+  OpenFeign: PlugZap,
+  Resilience4j: ShieldCheck,
+  Kafka: SiApachekafka,
+  'REST APIs': Webhook,
+  MySQL: SiMysql,
+  SQL: FaDatabase,
+  Maven: SiApachemaven,
+  'React.js': SiReact,
+  'JavaScript ES6+': SiJavascript,
+  'Tailwind CSS': SiTailwindcss,
+  HTML5: SiHtml5,
+  CSS3: SiCss,
+  GSAP: SiGreensock,
+  'Three.js': SiThreedotjs,
+  Lenis: Waves,
+  WordPress: SiWordpress,
+  PHP: SiPhp,
+  'On-Page SEO': SearchCheck,
+  'AWS (EC2, S3, RDS)': FaAws,
+  Docker: SiDocker,
+  Netlify: SiNetlify,
+  'JUnit & Mockito': SiJunit5,
+  Postman: SiPostman,
+  Git: SiGit,
+  GitHub: SiGithub,
+  Vite: SiVite,
+  Agile: IterationCw,
+  'AI Dev Tools': Sparkles,
 };
 
 const ALL_SKILLS = STACK_GROUPS.flatMap((g) => g.items);
@@ -619,6 +692,7 @@ export default function SkillsSection() {
             <div className="skills-reveal mt-6 flex flex-wrap items-center gap-2 pb-14 sm:mt-8 sm:gap-3.5 sm:pb-20">
               {ALL_SKILLS.map((item) => {
                 const style = SKILL_STYLES[item] || DEFAULT_SKILL_STYLE;
+                const SkillIcon = SKILL_ICONS[item] || Sparkles;
                 return (
                   <button
                     key={item}
@@ -632,9 +706,10 @@ export default function SkillsSection() {
                       boxShadow:
                         'inset 0 1px 0 rgba(255,255,255,0.24), 0 3px 0 rgba(20,17,14,0.16)',
                     }}
-                    className="skill-chip-reveal cursor-pointer whitespace-nowrap rounded-tag border px-3 py-1.5 text-xs font-semibold transition-transform duration-150 hover:-translate-y-1 hover:scale-[1.03] active:translate-y-0.5 sm:px-4 sm:py-2 sm:text-[13px]"
+                    className="skill-chip-reveal inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-tag border px-3 py-1.5 text-xs font-semibold transition-transform duration-150 hover:-translate-y-1 hover:scale-[1.03] active:translate-y-0.5 sm:gap-2 sm:px-4 sm:py-2 sm:text-[13px]"
                   >
-                    {item}
+                    <SkillIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                    <span>{item}</span>
                   </button>
                 );
               })}
@@ -647,6 +722,7 @@ export default function SkillsSection() {
           <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
             {fallenList.map((name) => {
               const style = SKILL_STYLES[name] || DEFAULT_SKILL_STYLE;
+              const SkillIcon = SKILL_ICONS[name] || Sparkles;
               const isDragging = draggingName === name;
               const isSelected = selectedSkill === name;
               return (
@@ -667,11 +743,12 @@ export default function SkillsSection() {
                       : 'inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 10px rgba(20,17,14,0.14)',
                     touchAction: 'none',
                   }}
-                  className={`pointer-events-auto absolute left-0 top-0 select-none whitespace-nowrap rounded-tag border px-3 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-[13px] ${
+                  className={`pointer-events-auto absolute left-0 top-0 inline-flex select-none items-center gap-1.5 whitespace-nowrap rounded-tag border px-3 py-1.5 text-xs font-semibold sm:gap-2 sm:px-4 sm:py-2 sm:text-[13px] ${
                     isDragging ? 'z-40 cursor-grabbing' : 'z-20 cursor-grab'
                   }`}
                 >
-                  {name}
+                  <SkillIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                  <span>{name}</span>
                 </button>
               );
             })}
