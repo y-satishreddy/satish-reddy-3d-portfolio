@@ -11,10 +11,7 @@ import {
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PROFILE, PROJECT_TABS, PROJECTS } from '../data/portfolioData';
-
-const GITHUB_URL =
-  PROFILE.socials.find((s) => s.label === 'GitHub')?.href || 'https://github.com/y-satishreddy';
+import { PROJECT_TABS, PROJECTS } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -199,12 +196,16 @@ export default function ProjectsSection() {
               const rotateClass =
                 idx % 2 === 0 ? 'hover:-rotate-[1.25deg]' : 'hover:rotate-[1.25deg]';
               const CardIcon = TAB_ICONS[project.category] || Server;
-              const githubHref = project.github || GITHUB_URL;
+              const imgSrc = project.image
+                ? project.image.startsWith('/')
+                  ? `${import.meta.env.BASE_URL}${project.image.slice(1)}`
+                  : project.image
+                : null;
 
-              const previewMedia = project.image ? (
+              const previewMedia = imgSrc ? (
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-card border border-sand bg-offwhite">
                   <img
-                    src={project.image}
+                    src={imgSrc}
                     alt={`${project.title} preview`}
                     loading={activeTab === PROJECT_TABS[0].id ? 'eager' : 'lazy'}
                     decoding="async"
@@ -297,31 +298,35 @@ export default function ProjectsSection() {
                           </div>
                         )}
 
-                        <div className="flex items-center gap-2.5 border-t border-sand/80 pt-3.5">
-                          {project.live && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Visit ${project.title} live site`}
-                              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-btn bg-orange-hover px-3 py-2 text-xs font-semibold text-[#FFFDF8] transition-colors duration-200 hover:bg-orange-text"
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Live</span>
-                            </a>
-                          )}
+                        {(project.live || project.github) && (
+                          <div className="flex items-center gap-2.5 border-t border-sand/80 pt-3.5">
+                            {project.live && (
+                              <a
+                                href={project.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Visit ${project.title} live site`}
+                                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-btn bg-orange-hover px-3 py-2 text-xs font-semibold text-[#FFFDF8] transition-colors duration-200 hover:bg-orange-text"
+                              >
+                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Live</span>
+                              </a>
+                            )}
 
-                          <a
-                            href={githubHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View ${project.title} on GitHub`}
-                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-btn border border-sand bg-surface px-3 py-2 text-xs font-semibold text-ink transition-colors duration-200 hover:border-orange hover:text-orange-text"
-                          >
-                            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>GitHub</span>
-                          </a>
-                        </div>
+                            {project.github && (
+                              <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`View ${project.title} on GitHub`}
+                                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-btn border border-sand bg-surface px-3 py-2 text-xs font-semibold text-ink transition-colors duration-200 hover:border-orange hover:text-orange-text"
+                              >
+                                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>GitHub</span>
+                              </a>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -335,14 +340,14 @@ export default function ProjectsSection() {
               <div className="max-w-xl">
                 <span className="inline-flex items-center gap-2 rounded-full border border-orange/35 bg-orange/15 px-3 py-1 text-xs font-semibold text-orange">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>AI Category · In Progress</span>
+                  <span>Coming Soon</span>
                 </span>
                 <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-cream">
-                  AI &amp; Intelligent Application Builds
+                  AI Projects — Coming Soon
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-cream/80 sm:text-base">
-                  Dedicated space for upcoming AI-powered full stack workflows, LLM integrations,
-                  and intelligent automation projects.
+                  Upcoming AI-powered full stack workflows, LLM integrations, RAG pipelines, and
+                  intelligent automation projects are currently in progress.
                 </p>
               </div>
 
