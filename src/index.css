@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  button,
+  [role="tab"],
+  a {
+    outline: none !important;
+  }
+
+  button:focus,
+  button:focus-visible,
+  button:active,
+  [role="tab"]:focus,
+  [role="tab"]:focus-visible,
+  [role="tab"]:active,
+  a:focus,
+  a:focus-visible,
+  a:active {
+    outline: none !important;
+  }
+}
+
+:root {
+  --espresso: #1B1713;
+  --ink: #14110E;
+  --cream: #FFF3DC;
+  --surface: #FFFDF8;
+  --sand: #E4D5B7;
+  --orange: #E86A1F;
+  --orange-text: #B8470B;
+  --offwhite: #F7F3EE;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF3DC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1BEA0;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E86A1F;
+}
+
+/* Continuous horizontal marquee for tech & highlights */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle architectural grid overlay on Vanilla Cream */
+.bg-vanilla-grid {
+  background-image:
+    linear-gradient(to right, rgba(31, 27, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 27, 22, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Partial curved editorial corner accents */
+.arch-curve-tl {
+  border-top-left-radius: 84px;
+  border-top-right-radius: 22px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
+
+.arch-curve-br {
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 84px;
+}
+
+/* Preloader cascading Loading... animation */
+.loader {
+  --w: 10ch;
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 30px;
+  line-height: 1.2em;
+  letter-spacing: var(--w);
+  width: var(--w);
+  overflow: hidden;
+  white-space: nowrap;
+  color: #0000;
+  animation: l19 1.75s linear 1 forwards;
+}
+
+.loader:before {
+  content: "Loading...";
+}
+
+@keyframes l19 {
+   0% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+   4% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+   8% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+  12% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+  16% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+  20% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+  24% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+  28% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+  32% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+  36% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0}
+  40%,
+  60% {text-shadow: 
+        calc( 0*var(--w)) 0 #C95210,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  64% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0 #C95210,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  68% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0 #C95210,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  72% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0 #C95210,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  76% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0 #C95210, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  80% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0 #C95210,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  84% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0 #C95210,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  88% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0 #C95210,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  92% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0 #C95210,calc(-9*var(--w)) 0 #C95210}
+  96% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0 #C95210}
+  100% {text-shadow: 
+        calc( 0*var(--w)) 0,calc(-1*var(--w)) 0,calc(-2*var(--w)) 0,calc(-3*var(--w)) 0,calc(-4*var(--w)) 0, 
+        calc(-5*var(--w)) 0,calc(-6*var(--w)) 0,calc(-7*var(--w)) 0,calc(-8*var(--w)) 0,calc(-9*var(--w)) 0}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: none;
+    color: #C95210;
+    letter-spacing: normal;
+  }
+}
